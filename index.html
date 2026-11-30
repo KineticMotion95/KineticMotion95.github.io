@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinetic Motion – Plaquettes</title>
+<meta name="description" content="Kinetic Motion — photo et vidéo par drone à Luzarches, Val-d'Oise, Oise et Île-de-France. Toutes les plaquettes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: direct, pro, local — un télépilote qui se présente simplement.
+IDEA: une carte de visite qui s'ouvre sur un catalogue de plaquettes.
+PICTURE: drone en vol avec traînée de mouvement et point rouge "REC" sur fond noir.
+COLOUR and TYPE: noir #111, rouge #C8102E, blanc ; Space Grotesk + Inter (comme les plaquettes).
+LAYOUT: bandeau noir plein écran, liste de plaquettes en grille, pied rouge avec contact.
+*/
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0d0d);--ink:light-dark(#141414,#f2f2f2);--soft:light-dark(#f4f4f4,#1b1b1b);--mute:light-dark(#525252,#b5b5b5);--line:light-dark(#e3e3e3,#2a2a2a);--red:#C8102E;--dark:#111111}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:'Space Grotesk',Inter,sans-serif}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--dark);color:#fff}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;letter-spacing:.12em}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 0 6px rgba(200,16,46,.25)}
+.where{font-size:14px;color:#bdbdbd}
+.heroGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:clamp(24px,4vw,48px)}
+h1{margin:0;font-size:clamp(36px,5.2vw,56px);line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+.rule{width:72px;height:4px;border-radius:2px;background:var(--red);margin:20px 0}
+.lead{margin:0;font-size:17px;color:#e0e0e0;max-width:34em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{border:1.5px solid #5a5a5a;border-radius:999px;padding:6px 14px;font-size:13px;color:#eaeaea}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:26px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:10px;min-height:44px}
+.cta:hover{background:#a50d26}
+.cta:focus-visible,.card:focus-visible{outline:3px solid #ff8fa0;outline-offset:3px}
+.fig{position:relative;aspect-ratio:4/3}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.trail{stroke-dasharray:6 10;animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-32}}
+@media(prefers-reduced-motion:reduce){.trail{animation:none}}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.08;margin:0 0 8px;text-wrap:balance}
+.sub{margin:0 0 28px;color:var(--mute);max-width:42em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:10px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:20px;color:inherit;text-decoration:none;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-3px);border-color:var(--red)}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--dark);display:grid;place-items:center}
+.card h3{margin:0;font-size:20px}
+.card p{margin:0;font-size:15px;color:var(--mute);flex:1}
+.open{font-weight:600;color:var(--red);font-size:15px}
+.foot{background:var(--red);color:#fff}
+.footIn{display:flex;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;align-items:center}
+.foot h2{color:#fff;margin:0}
+.contact{display:flex;flex-direction:column;gap:6px;font-size:17px}
+.contact a{color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
+.contact a:hover{text-decoration:underline}
+.legal{font-size:13px;opacity:.85;margin-top:18px}
+@media(max-width:700px){.heroGrid{grid-template-columns:1fr}.fig{order:-1;aspect-ratio:16/10}}
+</style>
+</head>
+<body>
+
+<header class="hero band">
+  <div class="wrap">
+    <div class="top">
+      <div class="brand"><span class="dot"></span>KINETIC MOTION</div>
+      <div class="where">Luzarches · Val-d'Oise · Oise · Île-de-France</div>
+    </div>
+    <div class="heroGrid">
+      <div>
+        <h1>Photo et vidéo par drone, en extérieur comme en intérieur.</h1>
+        <div class="rule"></div>
+        <p class="lead">Vues aériennes, plans FPV immersifs, photos de biens et de chantiers. Retrouvez ci-dessous la plaquette qui correspond à votre activité.</p>
+        <div class="chips">
+          <span class="chip">Télépilote certifié DGAC (A1/A3)</span>
+          <span class="chip">Assuré RC Pro</span>
+          <span class="chip">Vols intérieurs possibles</span>
+        </div>
+        <a class="cta" href="#plaquettes">Voir les plaquettes ↓</a>
+      </div>
+      <div class="fig" aria-hidden="true">
+        <svg viewBox="0 0 400 300">
+          <defs>
+            <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#C8102E" stop-opacity=".45"/>
+              <stop offset="1" stop-color="#C8102E" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1e1e1e"/><stop offset="1" stop-color="#111"/>
+            </linearGradient>
+          </defs>
+          <path d="M0 250 Q100 225 200 238 T400 228 V300 H0Z" fill="url(#ground)"/>
+          <path d="M0 270 Q120 252 230 262 T400 255 V300 H0Z" fill="#191919"/>
+          <ellipse cx="248" cy="246" rx="60" ry="7" fill="#000" opacity=".5"/>
+          <path class="trail" d="M30 190 C90 170 130 120 200 118" fill="none" stroke="#C8102E" stroke-width="3" stroke-linecap="round"/>
+          <path class="trail" d="M40 215 C110 190 150 150 205 140" fill="none" stroke="#5a5a5a" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="248" cy="128" r="70" fill="url(#glow)"/>
+          <g transform="translate(248 128) rotate(-8)">
+            <g stroke="#e6e6e6" stroke-width="6" stroke-linecap="round">
+              <line x1="-58" y1="-30" x2="58" y2="30"/><line x1="-58" y1="30" x2="58" y2="-30"/>
+            </g>
+            <g fill="none" stroke="#9a9a9a" stroke-width="2.5">
+              <ellipse cx="-58" cy="-30" rx="26" ry="5"/><ellipse cx="58" cy="-30" rx="26" ry="5"/>
+              <ellipse cx="-58" cy="30" rx="26" ry="5"/><ellipse cx="58" cy="30" rx="26" ry="5"/>
+            </g>
+            <g fill="#2b2b2b" stroke="#e6e6e6" stroke-width="2">
+              <circle cx="-58" cy="-30" r="6"/><circle cx="58" cy="-30" r="6"/><circle cx="-58" cy="30" r="6"/><circle cx="58" cy="30" r="6"/>
+            </g>
+            <rect x="-30" y="-18" width="60" height="36" rx="10" fill="#2b2b2b" stroke="#f2f2f2" stroke-width="2.5"/>
+            <circle r="7" fill="#C8102E"/><circle r="12" fill="none" stroke="#C8102E" stroke-opacity=".4" stroke-width="4"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="plaquettes" class="band">
+  <div class="wrap">
+    <h2>Les plaquettes</h2>
+    <p class="sub">Une offre par métier, avec les formules et les tarifs. Touchez celle qui vous concerne.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+
+<footer class="foot band">
+  <div class="wrap">
+    <div class="footIn">
+      <h2>Un projet ? Parlons-en.</h2>
+      <div class="contact">
+        <span>Nicolas Saint-Jeannet · Télépilote</span>
+        <a href="tel:+33647946362">06 47 94 63 62</a>
+        <a href="mailto:nicolassj95@gmail.com">nicolassj95@gmail.com</a>
+      </div>
+    </div>
+    <div class="legal">Kinetic Motion · Photo et vidéo par drone · Luzarches (95270)</div>
+  </div>
+</footer>
+
+<script>
+{
+  const icons = {
+    ring:'<circle cx="12" cy="14" r="6"/><path d="M9 4h6l-3 4z"/>',
+    house:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+    castle:'<path d="M4 21V8h3v3h3V8h4v3h3V8h3v13z"/><path d="M10 21v-5h4v5"/>',
+    bed:'<path d="M3 18V7"/><path d="M3 14h18v4"/><path d="M21 14v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="2"/>',
+    fork:'<path d="M7 3v8a2 2 0 0 0 4 0V3"/><path d="M9 11v10"/><path d="M17 3c-2 2-2 7 0 9v9"/>',
+    cam:'<rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 11l5-3v8l-5-3z"/>',
+    tool:'<path d="M14 7l3-3 3 3-3 3"/><path d="M17 7L5 19l-1 1 1-1"/><path d="M4 20l2-2"/>'
+  };
+  const items = [
+    ['Mariages','Vues aériennes et FPV immersif pour votre jour J, en lien avec votre wedding planner.','ring','plaquettes/mariages.pdf'],
+    ['Immobilier','Photos aériennes, vidéo et visite FPV intérieure pour vendre mieux et plus vite.','house','plaquettes/immobilier.pdf'],
+    ['Châteaux-hôtels','Le domaine, le parc et les intérieurs mis en valeur pour votre site et vos réseaux.','castle','plaquettes/chateaux-hotels.pdf'],
+    ['Hôtels','Façade, environnement et parcours client filmés pour donner envie de réserver.','bed','plaquettes/hotels.pdf'],
+    ['Restaurants','Un plan FPV qui traverse la salle et la cuisine, prêt pour Instagram et TikTok.','fork','plaquettes/restaurants.pdf'],
+    ['Vidéastes & prod','Pilote drone et FPV à votre service, cadré selon votre brief, rushs en D-Log.','cam','plaquettes/videastes-prod.pdf'],
+    ['Artisans','Vos chantiers en avant/après vus du ciel : toitures, jardins, aménagements.','tool','plaquettes/artisans.pdf']
+  ];
+  const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  document.getElementById('grid').innerHTML = items.map(([t,d,i,u]) => `
+    <a class="card" href="${esc(u)}" target="_blank" rel="noopener">
+      <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[i]}</svg></span>
+      <h3>${esc(t)}</h3>
+      <p>${esc(d)}</p>
+      <span class="open">Ouvrir la plaquette →</span>
+    </a>`).join('');
+}
+</script>
+</body>
+</html>
