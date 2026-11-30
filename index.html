@@ -22,7 +22,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 h1,h2,h3,.brand{font-family:'Space Grotesk',Inter,sans-serif}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-.hero{background:var(--dark);color:#fff}
+.hero{background:#111 url(hero.jpg) center 60%/cover no-repeat;position:relative;color:#fff;min-height:min(92vh,900px);display:flex;flex-direction:column}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.88) 0%,rgba(10,10,10,.62) 45%,rgba(10,10,10,.1) 100%),linear-gradient(0deg,rgba(10,10,10,.55),transparent 35%)}
+.hero>.wrap{position:relative;flex:1;display:flex;flex-direction:column;width:100%}
+.heroGrid{grid-template-columns:minmax(0,640px)!important;margin-top:auto!important;padding-bottom:clamp(8px,3vw,32px)}
+.photoCredit{position:absolute;right:max(5vw,16px);bottom:14px;font-size:13px;color:rgba(255,255,255,.75)}
+@media(max-width:700px){.hero::before{background:linear-gradient(0deg,rgba(10,10,10,.92) 0%,rgba(10,10,10,.7) 55%,rgba(10,10,10,.25) 100%)}.hero{background-position:62% center}}
+
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;letter-spacing:.12em}
 .dot{width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 0 6px rgba(200,16,46,.25)}
@@ -30,9 +36,9 @@ h1,h2,h3,.brand{font-family:'Space Grotesk',Inter,sans-serif}
 .heroGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:clamp(24px,4vw,48px)}
 h1{margin:0;font-size:clamp(36px,5.2vw,56px);line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
 .rule{width:72px;height:4px;border-radius:2px;background:var(--red);margin:20px 0}
-.lead{margin:0;font-size:17px;color:#e0e0e0;max-width:34em}
+.lead{margin:0;font-size:17px;color:#ececec;max-width:34em}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.chip{border:1.5px solid #5a5a5a;border-radius:999px;padding:6px 14px;font-size:13px;color:#eaeaea}
+.chip{background:rgba(0,0,0,.35);border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:6px 14px;font-size:13px;color:#eaeaea}
 .cta{display:inline-flex;align-items:center;gap:10px;margin-top:26px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:10px;min-height:44px}
 .cta:hover{background:#a50d26}
 .cta:focus-visible,.card:focus-visible{outline:3px solid #ff8fa0;outline-offset:3px}
@@ -81,39 +87,6 @@ h2{font-size:clamp(28px,3.4vw,40px);line-height:1.08;margin:0 0 8px;text-wrap:ba
           <span class="chip">Vols intérieurs possibles</span>
         </div>
         <a class="cta" href="#plaquettes">Voir les plaquettes ↓</a>
-      </div>
-      <div class="fig" aria-hidden="true">
-        <svg viewBox="0 0 400 300">
-          <defs>
-            <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-              <stop offset="0" stop-color="#C8102E" stop-opacity=".45"/>
-              <stop offset="1" stop-color="#C8102E" stop-opacity="0"/>
-            </radialGradient>
-            <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#1e1e1e"/><stop offset="1" stop-color="#111"/>
-            </linearGradient>
-          </defs>
-          <path d="M0 250 Q100 225 200 238 T400 228 V300 H0Z" fill="url(#ground)"/>
-          <path d="M0 270 Q120 252 230 262 T400 255 V300 H0Z" fill="#191919"/>
-          <ellipse cx="248" cy="246" rx="60" ry="7" fill="#000" opacity=".5"/>
-          <path class="trail" d="M30 190 C90 170 130 120 200 118" fill="none" stroke="#C8102E" stroke-width="3" stroke-linecap="round"/>
-          <path class="trail" d="M40 215 C110 190 150 150 205 140" fill="none" stroke="#5a5a5a" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="248" cy="128" r="70" fill="url(#glow)"/>
-          <g transform="translate(248 128) rotate(-8)">
-            <g stroke="#e6e6e6" stroke-width="6" stroke-linecap="round">
-              <line x1="-58" y1="-30" x2="58" y2="30"/><line x1="-58" y1="30" x2="58" y2="-30"/>
-            </g>
-            <g fill="none" stroke="#9a9a9a" stroke-width="2.5">
-              <ellipse cx="-58" cy="-30" rx="26" ry="5"/><ellipse cx="58" cy="-30" rx="26" ry="5"/>
-              <ellipse cx="-58" cy="30" rx="26" ry="5"/><ellipse cx="58" cy="30" rx="26" ry="5"/>
-            </g>
-            <g fill="#2b2b2b" stroke="#e6e6e6" stroke-width="2">
-              <circle cx="-58" cy="-30" r="6"/><circle cx="58" cy="-30" r="6"/><circle cx="-58" cy="30" r="6"/><circle cx="58" cy="30" r="6"/>
-            </g>
-            <rect x="-30" y="-18" width="60" height="36" rx="10" fill="#2b2b2b" stroke="#f2f2f2" stroke-width="2.5"/>
-            <circle r="7" fill="#C8102E"/><circle r="12" fill="none" stroke="#C8102E" stroke-opacity=".4" stroke-width="4"/>
-          </g>
-        </svg>
       </div>
     </div>
   </div>
