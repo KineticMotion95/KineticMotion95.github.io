@@ -130,7 +130,8 @@ h2{font-size:clamp(28px,3.4vw,40px);line-height:1.08;margin:0 0 8px;text-wrap:ba
     bed:'<path d="M3 18V7"/><path d="M3 14h18v4"/><path d="M21 14v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="2"/>',
     fork:'<path d="M7 3v8a2 2 0 0 0 4 0V3"/><path d="M9 11v10"/><path d="M17 3c-2 2-2 7 0 9v9"/>',
     cam:'<rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 11l5-3v8l-5-3z"/>',
-    tool:'<path d="M14 7l3-3 3 3-3 3"/><path d="M17 7L5 19l-1 1 1-1"/><path d="M4 20l2-2"/>'
+    tool:'<path d="M14 7l3-3 3 3-3 3"/><path d="M17 7L5 19l-1 1 1-1"/><path d="M4 20l2-2"/>',
+    bike:'<circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M5.5 17l4-8h6l3 8"/><path d="M9.5 9L8 6H6"/><path d="M15.5 9l-3 8H5.5"/>'
   };
   const items = [
     ['Mariages','Vues aériennes et FPV immersif pour votre jour J, en lien avec votre wedding planner.','ring','plaquettes/mariages.pdf'],
@@ -139,7 +140,8 @@ h2{font-size:clamp(28px,3.4vw,40px);line-height:1.08;margin:0 0 8px;text-wrap:ba
     ['Hôtels','Façade, environnement et parcours client filmés pour donner envie de réserver.','bed','plaquettes/hotels.pdf'],
     ['Restaurants','Un plan FPV qui traverse la salle et la cuisine, prêt pour Instagram et TikTok.','fork','plaquettes/restaurants.pdf'],
     ['Vidéastes & prod','Pilote drone et FPV à votre service, cadré selon votre brief, rushs en D-Log.','cam','plaquettes/videastes-prod.pdf'],
-    ['Artisans','Vos chantiers en avant/après vus du ciel : toitures, jardins, aménagements.','tool','plaquettes/artisans.pdf']
+    ['Artisans','Vos chantiers en avant/après vus du ciel : toitures, jardins, aménagements.','tool','plaquettes/artisans.pdf'],
+    ['Sport & FPV','Poursuites FPV et plans stabilisés pour pilotes auto, moto, riders, clubs et circuits.','bike','plaquettes/sport-fpv.pdf']
   ];
   const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('grid').innerHTML = items.map(([t,d,i,u]) => `
